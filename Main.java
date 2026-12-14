@@ -22,40 +22,68 @@ public class Main
          System.out.println("You walk into the WEST CORRIDOR. Dosimeter: 5 R.");
          
          command = getCommand("Go (n) Turbine Hall, (s) Locker Room, or (e) Deaerator Corridor?");
-         if (command.equals("n"))
-         {
-            System.out.println("TURBINE HALL. Dosimeter: 60 R.");
-            System.out.println("The room is dark with heavy machinery parts scatter all over the place. The tirbines damaged byeonder repair.");
+
+         while (command.equals("n")||command.equals("s")){
+            if (command.equals("n")){
+               System.out.println("TURBINE HALL. Dosimeter: 60 R.");
+               System.out.println("The room is dark with heavy machinery parts scatter all over the place. The tirbines damaged byeonder repair.");
+               System.out.println("You head back to the West Corridor.");
+            }
+            else if(command.equals("s")){
+                 System.out.println("LOCKER ROOM. Dosimeter: 15 R.");
+
+               command = getCommand("Do you search the lockers? (y/n)");
+               if (command.equals("y"))
+                   {
+                  System.out.println("You find a photo of a plant worker who was here during the nigh to the explosion. You put it in your pokets and head back out of the room.");
+               }
+               else if (command.equals("n"))
+               {
+                  System.out.println("You decided not to look into the lockers. And head back to the West Corridor.");
+               }
+               else
+               {
+                  System.out.println("Bad input. You head back to the West Corridor.");
+               }
+            }
+
+            
+            command = getCommand("Go (n) Turbine Hall, (s) Locker Room, or (e) Deaerator Corridor?");
          }
-         else if (command.equals("s"))
-         {
-            System.out.println("LOCKER ROOM. Dosimeter: 15 R.");
-            // NEXT BRANCH...
-            command = getCommand("Do you search the lockers? (y/n)");
-            if (command.equals("y"))
-            {
-               System.out.println("You find a photo of a plant worker who was here during the nigh to the explosion.");
-            }
-            else if (command.equals("n"))
-            {
-               System.out.println("You decided not to look into the lockers.");
-            }
-            else
-            {
-               System.out.println("Bad input. Press RUN to restart!");
-            }
-         }
-         else if (command.equals("e"))
+         if (command.equals("e"))
+         
          {
             System.out.println("DEAERATOR CORRIDOR. Pipes hang from the ceiling. Dosimeter: 25 R.");
             
-            command = getCommand("Go (n) Control Room, (s) Reactor Hall, or (e) East Corridor?");
-            if (command.equals("n"))
+                           command = getCommand("Go (n) Control Room, (s) Reactor Hall, or (e) East Corridor?");
+
+            // Keep coming back to the Deaerator Corridor while the player visits the Control Room
+            while (command.equals("n"))
             {
                System.out.println("CONTROL ROOM. Dosimeter: 20 R.");
                System.out.println("You enter the control room where the accident started as you seen the pannels all shater and lifeless after the inital explosion.");
+
+               command = getCommand("Do you check the control panel? (y/n)");
+               if (command.equals("y"))
+               {
+                  System.out.println("TODO: what do you find on the control panel?");
+               }
+               else if (command.equals("n"))
+               {
+                  System.out.println("You decide not to touch anything.");
+               }
+               else
+               {
+                  System.out.println("Bad input.");
+               }
+
+               System.out.println("You head back to the DEAERATOR Corridor.");
+
+               // Ask again -- lets the player choose again!
+               command = getCommand("Go (n) Control Room, (s) Reactor Hall, or (e) East Corridor?");
             }
-            else if (command.equals("s"))
+
+            if (command.equals("s"))
             {
                System.out.println("REACTOR HALL. Your dosimeter jumps to 10,000 R!");
                System.out.println("The room is cover in rubble as you see the lid of the reacor core flung wide open. You vision blurs as the radiation destoryes you interal body in. the molecular level. The radiation is too strong -- you collapse.");
@@ -74,7 +102,7 @@ public class Main
                   if (command.equals("n"))
                   {
                      System.out.println("The Cable Room is blocked by RUBBLE.");
-                     System.out.println("TODO: what happens? Press RUN to restart!");
+                     System.out.println("You tried to clear the rubble but acidentally touched a eletrical wire and eletrocuted your self, you died. GAME OVER. Press RUN to restart! ");
                   }
                   else if (command.equals("w"))
                   {
